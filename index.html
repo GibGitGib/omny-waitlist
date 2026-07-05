@@ -290,9 +290,8 @@
     <h1 class="headline">OMNY</h1>
     <p class="subtext">The Practice Institution. You don't just meditate. You raise an OMNY.</p>
 
-    <form class="form-row" id="waitlist-form" action="/" method="POST" novalidate>
+    <form class="form-row" id="waitlist-form" action="/" method="POST" data-netlify="true" novalidate>
       <input type="hidden" name="form-name" value="omny-waitlist">
-      <input type="hidden" name="redirect" value="/success.html">
       <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
       <input type="email" name="email" placeholder="Email" autocomplete="email" required>
       <button type="submit">Become a Founding Keeper</button>
