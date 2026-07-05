@@ -290,7 +290,7 @@
     <h1 class="headline">OMNY</h1>
     <p class="subtext">The Practice Institution. You don't just meditate. You raise an OMNY.</p>
 
-    <form class="form-row" id="waitlist-form" novalidate>
+    <form class="form-row" id="waitlist-form" action="/" method="POST" novalidate>
       <input type="hidden" name="form-name" value="omny-waitlist">
       <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
       <input type="email" name="email" placeholder="Email" autocomplete="email" required>
@@ -388,29 +388,19 @@
       });
     });
 
-    // Form submission
+    // OMNY selection persists via hidden input
     const form = document.getElementById('waitlist-form');
-    const successMsg = document.getElementById('success-msg');
-    const selectedOmny = () => document.querySelector('.choice-card.selected')?.dataset.omny;
+    const omnyInput = document.createElement('input');
+    omnyInput.type = 'hidden';
+    omnyInput.name = 'omny';
+    form.appendChild(omnyInput);
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (!selectedOmny()) { alert('Choose your OMNY first.'); return; }
-
-      const data = new FormData(form);
-      data.append('omny', selectedOmny());
-      data.append('form-name', 'omny-waitlist');
-
-      try {
-        const resp = await fetch('/', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-        if (resp.ok) {
-          form.style.display = 'none';
-          successMsg.classList.add('visible');
-        } else { throw new Error('Submission failed'); }
-      } catch {
-        alert('Something went wrong. Please try again.');
-      }
+    document.querySelectorAll('.choice-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        omnyInput.value = card.dataset.omny;
+      });
     });
   </script>
 </body>
