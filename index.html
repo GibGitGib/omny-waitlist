@@ -269,6 +269,20 @@
       .form-row input, .form-row button { width: 100%; }
       .choice-card { padding: 16px 18px; }
     }
+    .strategy-link {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .strategy-link:hover { opacity: 1; }
+    .strategy-link a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .strategy-link a:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -377,6 +391,9 @@
       <span>10% by Year 5</span>
       <span>Live: omny.app/giving</span>
       <span>Your tenure = your vote</span>
+    </p>
+    <p class="strategy-link">
+      <a href="STRATEGY.md" target="_blank" rel="noopener">→ Read the bootstrap strategy</a>
     </p>
   </footer>
 
