@@ -120,7 +120,7 @@
 
   <script>
     // Show the companion chosen on the waitlist form, if we have it
-    const omnyNames = { buddha: 'Buddha OMNY 🧘', lotus: 'Lotus OMNY 🪷', dove: 'Dove OMNY 🕊️' };
+    const omnyNames = { lotus: 'Lotus 🪷', dove: 'Dove 🕊️', fox: 'Fox 🦊' };
     let omny = null;
     try { omny = sessionStorage.getItem('omny-choice'); } catch { /* storage blocked: leave the panel hidden */ }
     if (omnyNames[omny]) {
