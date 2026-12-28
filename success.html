@@ -104,18 +104,10 @@
   <h1>Welcome, Keeper</h1>
   <p class="subtext">You're on the founding list for Term 1: Foundation. Your OMNY is waiting.</p>
 
-  <div class="details">
-    <div class="detail-row">
-      <span class="detail-label">Name</span>
-      <span class="detail-value" id="display-name">—</span>
-    </div>
-    <div class="detail-row">
-      <span class="detail-label">Email</span>
-      <span class="detail-value" id="display-email">—</span>
-    </div>
+  <div class="details" id="details" hidden>
     <div class="detail-row">
       <span class="detail-label">Your OMNY</span>
-      <span class="detail-value" id="display-omny">—</span>
+      <span class="detail-value" id="display-omny"></span>
     </div>
   </div>
 
@@ -138,13 +130,14 @@
   </div>
 
   <script>
-    // Parse URL params for form data
-    const params = new URLSearchParams(window.location.search);
-    document.getElementById('display-name').textContent = params.get('name') || '—';
-    document.getElementById('display-email').textContent = params.get('email') || '—';
-    const omny = params.get('omny');
+    // Show the companion chosen on the waitlist form, if we have it
     const omnyNames = { buddha: 'Buddha OMNY 🧘', lotus: 'Lotus OMNY 🪷', dove: 'Dove OMNY 🕊️' };
-    document.getElementById('display-omny').textContent = omnyNames[omny] || omny || '—';
+    let omny = null;
+    try { omny = sessionStorage.getItem('omny-choice'); } catch { /* storage blocked: leave the panel hidden */ }
+    if (omnyNames[omny]) {
+      document.getElementById('display-omny').textContent = omnyNames[omny];
+      document.getElementById('details').hidden = false;
+    }
   </script>
 </body>
 </html>

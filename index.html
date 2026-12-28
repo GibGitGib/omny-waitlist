@@ -304,7 +304,7 @@
     <h1 class="headline">OMNY</h1>
     <p class="subtext">The Practice Institution. You don't just meditate. You raise an OMNY.</p>
 
-    <form class="form-row" id="waitlist-form" name="waitlist-form" action="/.netlify/functions/submit-waitlist" method="POST" novalidate>
+    <form class="form-row" id="waitlist-form" name="waitlist-form" action="/success.html" method="POST" data-netlify="true">
       <input type="hidden" name="form-name" value="waitlist-form">
       <input type="hidden" name="omny" id="omny-input" value="buddha">
       <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
@@ -403,22 +403,14 @@
       card.addEventListener('click', () => {
         document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
+        omnyInput.value = card.dataset.omny;
       });
     });
 
-    // OMNY selection persists via hidden input
-    const form = document.getElementById('waitlist-form');
-    const omnyInput = document.createElement('input');
-    omnyInput.type = 'hidden';
-    omnyInput.name = 'omny';
-    form.appendChild(omnyInput);
-
-    document.querySelectorAll('.choice-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        omnyInput.value = card.dataset.omny;
-      });
+    // Remember the choice so the success page can greet the right companion
+    const omnyInput = document.getElementById('omny-input');
+    document.getElementById('waitlist-form').addEventListener('submit', () => {
+      try { sessionStorage.setItem('omny-choice', omnyInput.value); } catch { /* storage blocked: the greeting is optional */ }
     });
   </script>
 </body>
