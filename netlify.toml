@@ -2,8 +2,12 @@
 [build]
   publish = "."
 
-[functions]
-  directory = "netlify/functions"
+# Internal strategy notes live in this repository but are not part of the site
+[[redirects]]
+  from = "/STRATEGY.md"
+  to = "/index.html"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/*"

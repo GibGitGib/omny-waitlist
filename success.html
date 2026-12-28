@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to OMNY — The Practice Institution</title>
+  <title>You're in | OMNY</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
       font-size: 15px;
       color: var(--fg-soft);
       line-height: 1.6;
-      max-width: 48000px;
+      max-width: 480px;
     }
     .next-steps strong { color: var(--fg); }
     .footer {
@@ -101,50 +101,32 @@
 </head>
 <body>
   <div class="success-icon">✓</div>
-  <h1>Welcome, Keeper</h1>
-  <p class="subtext">You're on the founding list for Term 1: Foundation. Your OMNY is waiting.</p>
+  <h1>You're in.</h1>
+  <p class="subtext">Your place is saved. We'll email you when it opens.</p>
 
-  <div class="details">
+  <div class="details" id="details" hidden>
     <div class="detail-row">
-      <span class="detail-label">Name</span>
-      <span class="detail-value" id="display-name">—</span>
-    </div>
-    <div class="detail-row">
-      <span class="detail-label">Email</span>
-      <span class="detail-value" id="display-email">—</span>
-    </div>
-    <div class="detail-row">
-      <span class="detail-label">Your OMNY</span>
-      <span class="detail-value" id="display-omny">—</span>
+      <span class="detail-label">Your companion</span>
+      <span class="detail-value" id="display-omny"></span>
     </div>
   </div>
 
   <p class="next-steps">
-    <strong>What's next:</strong> You'll receive an email when Term 1 opens.<br>
-    Join the Keepers: <a href="https://discord.gg/upPk9YZzp" style="color: var(--accent);">Discord</a> •
-    Follow the journey: <a href="https://coretechlabs.substack.com" style="color: var(--accent);">Substack</a>
+    <strong>One question while you wait:</strong> what made you stop meditating last time?<br>
+    Tell us on <a href="https://discord.gg/upPk9YZzp" style="color: var(--accent);">Discord</a>, or follow along on <a href="https://coretechlabs.substack.com" style="color: var(--accent);">Substack</a>
   </p>
 
-  <div class="footer">
-    <span>THE KEEPER'S SHARE</span>
-    <span class="accent">→</span>
-    <span>2% of revenue today</span>
-    <span class="accent">→</span>
-    <span>5% by Year 3</span>
-    <span class="accent">→</span>
-    <span>10% by Year 5</span>
-    <br>
-    Live: omny.app/giving • Your tenure = your vote
-  </div>
+  <div class="footer">We plan to give 2% of revenue to good causes.</div>
 
   <script>
-    // Parse URL params for form data
-    const params = new URLSearchParams(window.location.search);
-    document.getElementById('display-name').textContent = params.get('name') || '—';
-    document.getElementById('display-email').textContent = params.get('email') || '—';
-    const omny = params.get('omny');
-    const omnyNames = { buddha: 'Buddha OMNY 🧘', lotus: 'Lotus OMNY 🪷', dove: 'Dove OMNY 🕊️' };
-    document.getElementById('display-omny').textContent = omnyNames[omny] || omny || '—';
+    // Show the companion chosen on the waitlist form, if we have it
+    const omnyNames = { lotus: 'Lotus 🪷', dove: 'Dove 🕊️', fox: 'Fox 🦊' };
+    let omny = null;
+    try { omny = sessionStorage.getItem('omny-choice'); } catch { /* storage blocked: leave the panel hidden */ }
+    if (omnyNames[omny]) {
+      document.getElementById('display-omny').textContent = omnyNames[omny];
+      document.getElementById('details').hidden = false;
+    }
   </script>
 </body>
 </html>
