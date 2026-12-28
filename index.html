@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OMNY — The Practice Institution</title>
-  <meta name="description" content="OMNY opens at 6:30. You don't just meditate. You raise an OMNY. Term 1: Foundation — founding Keepers only.">
+  <title>OMNY | Meditation you can come back to</title>
+  <meta name="description" content="A calm meditation app with a companion that grows each time you practice. Join the first 100 people to try OMNY.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,7 +79,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 80px 24px 60px;
+      padding: 104px 24px 60px;
       position: relative;
       z-index: 2;
     }
@@ -100,8 +100,16 @@
       line-height: 1.7;
       color: var(--fg-soft);
       max-width: 480px;
-      margin-bottom: 48px;
+      margin-bottom: 16px;
     }
+    .offer {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .form-note { font-size: 14px; color: var(--fg-muted); }
     /* Form */
     .form-row {
       display: flex;
@@ -123,7 +131,7 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .form-row input::placeholder { color: var(--border); }
+    .form-row input::placeholder { color: var(--fg-muted); opacity: 0.75; }
     .form-row input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
@@ -144,16 +152,6 @@
     }
     .form-row button:hover { background: var(--accent-hover); }
     .form-row button:active { transform: scale(0.98); }
-    .success-msg {
-      display: none;
-      margin-top: 18px;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--success);
-      animation: fadeIn 0.3s ease;
-    }
-    .success-msg.visible { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
     /* OMNY Choice Cards */
     .choice-section {
       margin-top: 40px;
@@ -259,30 +257,14 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .giving-line span { opacity: 0.7; }
-    .giving-line .accent-text { color: var(--accent); font-weight: 700; }
     @media (max-width: 600px) {
       .logo { left: 16px; top: 16px; gap: 10px; }
       .logo-container { width: 40px; height: 40px; }
       .logo-name { font-size: 14px; }
-      .upper { padding: 40px 16px 30px; }
+      .upper { padding: 88px 16px 30px; }
       .form-row input, .form-row button { width: 100%; }
       .choice-card { padding: 16px 18px; }
     }
-    .strategy-link {
-      margin-top: 16px;
-      font-size: 12px;
-      opacity: 0.5;
-      transition: opacity 0.2s;
-    }
-    .strategy-link:hover { opacity: 1; }
-    .strategy-link a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-    .strategy-link a:hover { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -301,20 +283,21 @@
   </div>
 
   <section class="upper">
-    <h1 class="headline">OMNY</h1>
-    <p class="subtext">The Practice Institution. You don't just meditate. You raise an OMNY.</p>
+    <h1 class="headline">Meditation you can come back to.</h1>
+    <p class="subtext">Choose a companion. It grows each time you practice, and it waits for you when life gets in the way.</p>
+    <p class="offer">Join the first 100. Try OMNY before anyone else and help shape it.</p>
 
     <form class="form-row" id="waitlist-form" name="waitlist-form" action="/success.html" method="POST" data-netlify="true">
       <input type="hidden" name="form-name" value="waitlist-form">
       <input type="hidden" name="omny" id="omny-input" value="buddha">
       <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
       <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-      <button type="submit">Become a Founding Keeper</button>
+      <button type="submit">Save my place</button>
+      <p class="form-note">One email when your place opens, and an occasional update.</p>
     </form>
-    <p class="success-msg" id="success-msg" role="status">Welcome, Keeper. Term 1 begins soon.</p>
 
     <div class="choice-section">
-      <p class="choice-label">Which OMNY calls to you?</p>
+      <p class="choice-label">Who would you like beside you?</p>
       <div class="choices">
         <div class="choice-card" data-omny="buddha">
           <div class="choice-icon buddha">🧘</div>
@@ -370,31 +353,31 @@
 
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker-track">
-      <span class="ticker-unit">THE PRACTICE INSTITUTION <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">TERM 1: FOUNDATION <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">2% OF REVENUE FROM DAY ONE <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">YOUR TENURE = YOUR VOTE <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">THE PRACTICE INSTITUTION <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">TERM 1: FOUNDATION <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">2% OF REVENUE FROM DAY ONE <span class="ticker-dot">◆</span></span>
-      <span class="ticker-unit">YOUR TENURE = YOUR VOTE <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">MEDITATION <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SLEEP <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">YOGA AND TAI CHI <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">WALKING <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SILENT FOCUS <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">MEDITATION <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SLEEP <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">YOGA AND TAI CHI <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">WALKING <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SILENT FOCUS <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">MEDITATION <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SLEEP <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">YOGA AND TAI CHI <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">WALKING <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SILENT FOCUS <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">MEDITATION <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SLEEP <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">YOGA AND TAI CHI <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">WALKING <span class="ticker-dot">◆</span></span>
+      <span class="ticker-unit">SILENT FOCUS <span class="ticker-dot">◆</span></span>
     </div>
   </div>
 
   <footer class="footer">
-    <p class="giving-line">
-      <span>THE KEEPER'S SHARE</span>
-      <span>2% of revenue today</span>
-      <span class="accent-text">→</span>
-      <span>5% by Year 3</span>
-      <span class="accent-text">→</span>
-      <span>10% by Year 5</span>
-      <span>Live: omny.app/giving</span>
-      <span>Your tenure = your vote</span>
-    </p>
-    <p class="strategy-link">
-      <a href="STRATEGY.md" target="_blank" rel="noopener">→ Read the bootstrap strategy</a>
-    </p>
+    <p class="giving-line">We plan to give 2% of revenue to good causes.</p>
   </footer>
 
   <script>
